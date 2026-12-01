@@ -113,7 +113,7 @@ function draw() {
     y: -20,
     size: 20,
     speed: 5,
-    damage: 3,
+    damage: 2,
     color: color(255,0,0)
   });
 
