@@ -277,7 +277,13 @@ function draw() {
   }
 
 }
+fill(255);
 
+textSize(20);
+
+text("Bass : " + floor(bass),20,80);
+text("Mid : " + floor(mid),20,110);
+text("Treble : " + floor(treble),20,140);
 function drawHeart(
   x,
   y,
