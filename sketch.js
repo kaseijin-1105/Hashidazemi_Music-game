@@ -106,51 +106,18 @@ function draw() {
   // 弾生成
   //-----------------------------------
 
-  if (
-    frameCount % 10 === 0
-  ) {
+ if(frameCount % 20 === 0){
 
-    if (bass > 40) {
+  bullets.push({
+    x: random(width),
+    y: -20,
+    size: 20,
+    speed: 5,
+    damage: 3,
+    color: color(255,0,0)
+  });
 
-      bullets.push({
-        x: random(width),
-        y: -20,
-        size: 40,
-        speed: 2,
-        damage: 10,
-        color: color(255, 100, 100)
-      });
-
-    }
-
-    if (mid > 40) {
-
-      bullets.push({
-        x: random(width),
-        y: -20,
-        size: 25,
-        speed: 4,
-        damage: 5,
-        color: color(100, 255, 100)
-      });
-
-    }
-
-    if (treble > 40) {
-
-      bullets.push({
-        x: random(width),
-        y: -20,
-        size: 12,
-        speed: 6,
-        damage: 2,
-        color: color(255,255,100)
-      });
-
-    }
-
-  }
-
+}
   //-----------------------------------
   // プレイヤー
   //-----------------------------------
