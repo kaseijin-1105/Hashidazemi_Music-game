@@ -106,18 +106,116 @@ function draw() {
   // 弾生成
   //-----------------------------------
 
- if(frameCount % 20 === 0){
+ if(frameCount % 8 === 0){
 
-  bullets.push({
-    x: random(width),
-    y: -20,
-    size: 20,
-    speed: 5,
-    damage: 2,
-    color: color(255,0,0)
-  });
+  // 低音
+  if(bass > 20){
+
+    bullets.push({
+
+      x: random(width),
+      y: -20,
+
+      size: map(
+        bass,
+        20,
+        255,
+        30,
+        80
+      ),
+
+      speed: map(
+        bass,
+        20,
+        255,
+        2,
+        5
+      ),
+
+      damage: 6,
+
+      color: color(
+        255,
+        80,
+        80
+      )
+
+    });
+
+  }
+
+  // 中音
+  if(mid > 15){
+
+    bullets.push({
+
+      x: random(width),
+      y: -20,
+
+      size: map(
+        mid,
+        15,
+        255,
+        15,
+        40
+      ),
+
+      speed: map(
+        mid,
+        15,
+        255,
+        4,
+        8
+      ),
+
+      damage: 4,
+
+      color: color(
+        80,
+        255,
+        120
+      )
+
+    });
+
+  }
+
+  // 高音
+  if(treble > 10){
+
+    for(let i=0;i<3;i++){
+
+      bullets.push({
+
+        x: random(width),
+        y: -20,
+
+        size: 10,
+
+        speed: map(
+          treble,
+          10,
+          255,
+          6,
+          12
+        ),
+
+        damage: 2,
+
+        color: color(
+          255,
+          255,
+          100
+        )
+
+      });
+
+    }
+
+  }
 
 }
+
   //-----------------------------------
   // プレイヤー
   //-----------------------------------
