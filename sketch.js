@@ -1,13 +1,20 @@
 let song;
 let fft;
 
-let notes = [];
+let player;
 
-let score = 0;
+let bullets = [];
+
+let hp = 100;
+
+let gameOver = false;
 
 function preload() {
-  soundFormats('mp3');
-  song = loadSound('assets/song.mp3');
+
+  soundFormats("mp3");
+
+  song = loadSound("assets/song.mp3");
+
 }
 
 function setup() {
@@ -16,193 +23,317 @@ function setup() {
 
   fft = new p5.FFT();
 
-  textFont('sans-serif');
+  player = {
+    x: width / 2,
+    y: height - 120,
+    size: 20
+  };
 
 }
 
 function draw() {
 
-  background(0, 25);
+  background(0, 30);
 
-  if (!song.isPlaying()) {
+  if (!song.isPlaying() && !gameOver) {
 
     fill(255);
 
     textAlign(CENTER, CENTER);
 
-    textSize(32);
+    textSize(40);
 
-    text("クリックで再生", width/2, height/2);
+    text(
+      "クリックでスタート",
+      width / 2,
+      height / 2
+    );
 
     return;
-
   }
 
-  let bass = fft.getEnergy("bass");
-  let mid = fft.getEnergy("mid");
-  let treble = fft.getEnergy("treble");
+  if (gameOver) {
 
-  //--------------------------------
-  // BASS
-  //--------------------------------
+    fill(255, 0, 0);
+
+    textSize(80);
+
+    textAlign(CENTER, CENTER);
+
+    text(
+      "GAME OVER",
+      width / 2,
+      height / 2
+    );
+
+    return;
+  }
+
+  //-----------------------------------
+  // FFT
+  //-----------------------------------
+
+  let bass =
+  fft.getEnergy("bass");
+
+  let mid =
+  fft.getEnergy("mid");
+
+  let treble =
+  fft.getEnergy("treble");
+
+  //-----------------------------------
+  // 背景演出
+  //-----------------------------------
 
   noStroke();
 
-  fill(100, 100, 255, 120);
-
-  let bassSize = map(bass, 0, 255, 100, 600);
+  fill(50, 80, 255, 50);
 
   circle(
     width / 2,
     height / 2,
-    bassSize
+    map(
+      bass,
+      0,
+      255,
+      100,
+      500
+    )
   );
 
-  //--------------------------------
-  // MID
-  //--------------------------------
+  //-----------------------------------
+  // 弾生成
+  //-----------------------------------
 
-  stroke(255, 120, 120, 150);
+  if (
+    frameCount % 10 === 0
+  ) {
 
-  strokeWeight(2);
+    if (bass > 40) {
 
-  let lines = floor(map(mid, 0, 255, 5, 50));
+      bullets.push({
+        x: random(width),
+        y: -20,
+        size: 40,
+        speed: 2,
+        damage: 10,
+        color: color(255, 100, 100)
+      });
 
-  for(let i=0;i<lines;i++){
+    }
 
-      let angle =
-      map(i,0,lines,0,TWO_PI);
+    if (mid > 40) {
 
-      let r =
-      map(mid,0,255,100,500);
+      bullets.push({
+        x: random(width),
+        y: -20,
+        size: 25,
+        speed: 4,
+        damage: 5,
+        color: color(100, 255, 100)
+      });
 
-      line(
-        width/2,
-        height/2,
-        width/2 + cos(angle)*r,
-        height/2 + sin(angle)*r
+    }
+
+    if (treble > 40) {
+
+      bullets.push({
+        x: random(width),
+        y: -20,
+        size: 12,
+        speed: 6,
+        damage: 2,
+        color: color(255,255,100)
+      });
+
+    }
+
+  }
+
+  //-----------------------------------
+  // プレイヤー
+  //-----------------------------------
+
+  player.x = mouseX;
+
+  fill(255);
+
+  noStroke();
+
+  drawHeart(
+    player.x,
+    player.y,
+    player.size
+  );
+
+  //-----------------------------------
+  // 弾更新
+  //-----------------------------------
+
+  for (
+    let i = bullets.length - 1;
+    i >= 0;
+    i--
+  ) {
+
+    let b =
+    bullets[i];
+
+    b.y += b.speed;
+
+    fill(b.color);
+
+    circle(
+      b.x,
+      b.y,
+      b.size
+    );
+
+    //--------------------------------
+    // 当たり判定
+    //--------------------------------
+
+    let d =
+    dist(
+      player.x,
+      player.y,
+      b.x,
+      b.y
+    );
+
+    if (
+      d <
+      b.size/2 +
+      player.size
+    ) {
+
+      hp -=
+      b.damage;
+
+      bullets.splice(
+        i,
+        1
       );
-  }
 
-  //--------------------------------
-  // TREBLE
-  //--------------------------------
+      continue;
+    }
 
-  if(treble > 160 && frameCount % 5 === 0){
+    if (
+      b.y >
+      height + 50
+    ) {
 
-      notes.push(
-          new Note()
+      bullets.splice(
+        i,
+        1
       );
+
+    }
+
   }
 
-  //--------------------------------
-  // NOTE
-  //--------------------------------
-
-  for(let i=notes.length-1;i>=0;i--){
-
-      notes[i].update();
-
-      notes[i].display();
-
-      if(notes[i].y > height+100){
-
-          notes.splice(i,1);
-      }
-  }
-
-  //--------------------------------
-  // UI
-  //--------------------------------
+  //-----------------------------------
+  // HP表示
+  //-----------------------------------
 
   noStroke();
 
   fill(255);
 
+  textSize(25);
+
   textAlign(LEFT);
 
-  textSize(30);
+  text(
+    "HP",
+    20,
+    40
+  );
 
-  text("SCORE : " + score ,20,40);
+  fill(255,0,0);
+
+  rect(
+    70,
+    20,
+    hp * 3,
+    25
+  );
+
+  //-----------------------------------
+  // GAME OVER
+  //-----------------------------------
+
+  if (
+    hp <= 0
+  ) {
+
+    hp = 0;
+
+    gameOver = true;
+
+    song.stop();
+
+  }
+
+}
+
+function drawHeart(
+  x,
+  y,
+  s
+){
+
+  beginShape();
+
+  vertex(
+    x,
+    y
+  );
+
+  bezierVertex(
+    x-s,
+    y-s,
+    x-2*s,
+    y+s/2,
+    x,
+    y+2*s
+  );
+
+  bezierVertex(
+    x+2*s,
+    y+s/2,
+    x+s,
+    y-s,
+    x,
+    y
+  );
+
+  endShape(CLOSE);
 
 }
 
 function mousePressed(){
 
-    userStartAudio();
+  userStartAudio();
 
-    if(!song.isPlaying()){
+  if(
+    !song.isPlaying()
+    &&
+    !gameOver
+  ){
 
-        song.play();
-    }
+    song.play();
 
-    for(let i=notes.length-1;i>=0;i--){
-
-        if(notes[i].hit(mouseX,mouseY)){
-
-            score += 100;
-
-            notes.splice(i,1);
-        }
-    }
-}
-
-class Note{
-
-    constructor(){
-
-        this.x = random(50,width-50);
-
-        this.y = -30;
-
-        this.size = random(30,50);
-
-        this.speed = random(3,8);
-
-    }
-
-    update(){
-
-        this.y += this.speed;
-
-    }
-
-    display(){
-
-        noStroke();
-
-        fill(
-            random(150,255),
-            random(150,255),
-            0
-        );
-
-        ellipse(
-            this.x,
-            this.y,
-            this.size
-        );
-
-    }
-
-    hit(mx,my){
-
-        let d = dist(
-            mx,my,
-            this.x,this.y
-        );
-
-        return d < this.size/2;
-
-    }
+  }
 
 }
 
 function windowResized(){
 
-    resizeCanvas(
-        windowWidth,
-        windowHeight
-    );
+  resizeCanvas(
+    windowWidth,
+    windowHeight
+  );
 
 }
