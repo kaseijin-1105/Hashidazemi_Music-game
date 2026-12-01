@@ -106,10 +106,10 @@ function draw() {
   // 弾生成
   //-----------------------------------
 
- if(frameCount % 8 === 0){
+ if(frameCount % 15 === 0){
 
   // 低音
-  if(bass > 20){
+  if(bass > 2){
 
     bullets.push({
 
@@ -145,7 +145,7 @@ function draw() {
   }
 
   // 中音
-  if(mid > 15){
+  if(mid > 2){
 
     bullets.push({
 
@@ -181,7 +181,7 @@ function draw() {
   }
 
   // 高音
-  if(treble > 10){
+  if(treble > 2){
 
     for(let i=0;i<3;i++){
 
