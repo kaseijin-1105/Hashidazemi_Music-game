@@ -119,7 +119,7 @@ let treble = fft.getEnergy("treble");
  if(frameCount % 15 === 0){
 
   // 低音
-  if(bass > 2){
+  if(bass > 180){
 
     bullets.push({
 
@@ -155,7 +155,7 @@ let treble = fft.getEnergy("treble");
   }
 
   // 中音
-  if(mid > 2){
+  if(mid > 120){
 
     bullets.push({
 
@@ -191,7 +191,7 @@ let treble = fft.getEnergy("treble");
   }
 
   // 高音
-  if(treble > 2){
+  if(treble > 50){
 
     for(let i=0;i<3;i++){
 
