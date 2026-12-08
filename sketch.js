@@ -82,6 +82,13 @@ function draw() {
   let treble =
   fft.getEnergy("treble");
 
+  if(frameCount % 60 === 0){
+  console.log(
+    "bass=", bass,
+    "mid=", mid,
+    "treble=", treble
+  );
+}
   //-----------------------------------
   // 背景演出
   //-----------------------------------
