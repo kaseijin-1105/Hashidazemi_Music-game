@@ -404,7 +404,7 @@ text(
 //-----------------------------------
 
 // fill(255);
-// textSize(18);
+// textSize(10);
 
 // text("Bass : " + floor(bass), 20, 80);
 // text("Mid : " + floor(mid), 20, 105);
