@@ -403,12 +403,12 @@ text(
 // 周波数表示
 //-----------------------------------
 
-fill(255);
-textSize(18);
+// fill(255);
+// textSize(18);
 
-text("Bass : " + floor(bass), 20, 80);
-text("Mid : " + floor(mid), 20, 105);
-text("Treble : " + floor(treble), 20, 130);
+// text("Bass : " + floor(bass), 20, 80);
+// text("Mid : " + floor(mid), 20, 105);
+// text("Treble : " + floor(treble), 20, 130);
 
 //-----------------------------------
 // GAME OVER
