@@ -334,34 +334,34 @@ let treble = fft.getEnergy("treble");
     hp * 3,
     25
   );
+
+  
+//-----------------------------------
+// 周波数表示
+//-----------------------------------
+
 fill(255);
+textSize(18);
 
-textSize(20);
+text("Bass : " + floor(bass), 20, 80);
+text("Mid : " + floor(mid), 20, 105);
+text("Treble : " + floor(treble), 20, 130);
 
-text("Bass: " + floor(bass), 20, 120);
-text("Mid: " + floor(mid), 20, 150);
-text("Treble: " + floor(treble), 20, 180);
+//-----------------------------------
+// GAME OVER
+//-----------------------------------
 
-if (
-  hp <= 0
-) {
-  //-----------------------------------
-  // GAME OVER
-  //-----------------------------------
+if (hp <= 0) {
 
-  if (
-    hp <= 0
-  ) {
+  hp = 0;
 
-    hp = 0;
+  gameOver = true;
 
-    gameOver = true;
-
-    song.stop();
-
-  }
+  song.stop();
 
 }
+
+} // ← draw()終了
 
 
 function drawHeart(
