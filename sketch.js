@@ -1,6 +1,7 @@
 let song;
 let fft;
-
+let hitCount = 0;
+let gameClear = false;
 let player;
 
 let bullets = [];
@@ -53,22 +54,76 @@ function draw() {
 
     return;
   }
+　if (
+  !song.isPlaying() &&
+  hp > 0 &&
+  frameCount > 300
+) {
 
+  gameClear = true;
+
+}
+  if(gameClear){
+
+  background(0);
+
+  fill(0,255,150);
+
+  textAlign(CENTER,CENTER);
+
+  textSize(80);
+
+  text(
+    "GAME CLEAR",
+    width/2,
+    150
+  );
+
+  textSize(35);
+
+  text(
+    "被弾数 : " + hitCount,
+    width/2,
+    270
+  );
+
+  text(
+    "残りHP : " + hp,
+    width/2,
+    330
+  );
+
+  drawRetryButton();
+
+  return;
+}
   if (gameOver) {
 
-    fill(255, 0, 0);
+  fill(255,0,0);
 
-    textSize(80);
+textSize(80);
 
-    textAlign(CENTER, CENTER);
+textAlign(CENTER,CENTER);
 
-    text(
-      "GAME OVER",
-      width / 2,
-      height / 2
-    );
+text(
+  "GAME OVER",
+  width/2,
+  160
+);
 
-    return;
+textSize(35);
+
+fill(255);
+
+text(
+  "被弾数 : " + hitCount,
+  width/2,
+  260
+);
+
+drawRetryButton();
+
+return;
   }
 
   //-----------------------------------
@@ -283,8 +338,8 @@ let treble = fft.getEnergy("treble");
       player.size
     ) {
 
-      hp -=
-      b.damage;
+      hp -= b.damage;
+hitCount++;
 
       bullets.splice(
         i,
@@ -335,7 +390,15 @@ let treble = fft.getEnergy("treble");
     25
   );
 
-  
+  fill(255);
+
+textSize(20);
+
+text(
+  hp + " / 100",
+  70,
+  70
+);
 //-----------------------------------
 // 周波数表示
 //-----------------------------------
@@ -414,6 +477,60 @@ function mousePressed(){
   }
 
 }
+function drawRetryButton(){
+
+  fill(50);
+
+  rect(
+    width/2 - 120,
+    350,
+    240,
+    60,
+    10
+  );
+
+  fill(255);
+
+  textSize(28);
+
+  text(
+    "もう一度",
+    width/2,
+    380
+  );
+
+}
+function mousePressed(){
+
+  if(gameOver || gameClear){
+
+    if(
+      mouseX > width/2 - 120 &&
+      mouseX < width/2 + 120 &&
+      mouseY > 350 &&
+      mouseY < 410
+    ){
+
+      restartGame();
+
+    }
+
+    return;
+
+  }
+
+  userStartAudio();
+
+  if(
+    !song.isPlaying() &&
+    !gameOver
+  ){
+
+    song.play();
+
+  }
+
+}
 
 function windowResized(){
 
@@ -421,5 +538,23 @@ function windowResized(){
     windowWidth,
     windowHeight
   );
+
+}
+
+function restartGame(){
+
+  hp = 100;
+
+  hitCount = 0;
+
+  bullets = [];
+
+  gameOver = false;
+
+  gameClear = false;
+
+  song.stop();
+
+  song.play();
 
 }
