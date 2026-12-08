@@ -23,6 +23,8 @@ function setup() {
 
   fft = new p5.FFT();
 
+  fft.setInput(song);
+  
   player = {
     x: width / 2,
     y: height - 120,
@@ -331,7 +333,17 @@ function draw() {
     hp * 3,
     25
   );
+fill(255);
 
+textSize(20);
+
+text("Bass: " + floor(bass), 20, 120);
+text("Mid: " + floor(mid), 20, 150);
+text("Treble: " + floor(treble), 20, 180);
+
+if (
+  hp <= 0
+) {
   //-----------------------------------
   // GAME OVER
   //-----------------------------------
@@ -350,13 +362,7 @@ function draw() {
 
 }
 
-fill(255);
 
-textSize(20);
-
-text("Bass: " + floor(bass), 20, 120);
-text("Mid: " + floor(mid), 20, 150);
-text("Treble: " + floor(treble), 20, 180);
 function drawHeart(
   x,
   y,
