@@ -75,14 +75,15 @@ function draw() {
   // FFT
   //-----------------------------------
 
-  let bass =
-  fft.getEnergy("bass");
+  //-----------------------------------
+// FFT
+//-----------------------------------
 
-  let mid =
-  fft.getEnergy("mid");
+fft.analyze();
 
-  let treble =
-  fft.getEnergy("treble");
+let bass = fft.getEnergy("bass");
+let mid = fft.getEnergy("mid");
+let treble = fft.getEnergy("treble");
 
   if(frameCount % 60 === 0){
   console.log(
